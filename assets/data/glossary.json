@@ -1,0 +1,161 @@
+{
+  "_readme": "Fill 'entries' with glossary terms. Each entry: { id (short code shown as a tag, e.g. 'TRANSIT-PH-01'), term (display name), definition (1-3 sentences), category (optional, used for filter chips e.g. 'Observation', 'Machine Learning', 'Stellar Physics') }. Rendered automatically by education.js — no other code changes needed.",
+  "entries": [
+    {
+      "id": "ASTRO-01",
+      "term": "Astronomy",
+      "definition": "Normal meaning: the scientific study of space, stars, planets, and everything beyond Earth. ELI15: It is the subject that asks what is out there in the universe and how it works.",
+      "category": "Astronomy Basics"
+    },
+    {
+      "id": "ASTRO-02",
+      "term": "Exoplanet",
+      "definition": "Normal meaning: a planet that orbits a star outside our Solar System. ELI15: It is a world around another star, not around our Sun.",
+      "category": "Exoplanet Science"
+    },
+    {
+      "id": "ASTRO-03",
+      "term": "Star",
+      "definition": "Normal meaning: a huge ball of hot gas, mostly hydrogen and helium, that makes its own light and heat through nuclear fusion. ELI15: It is a giant glowing ball in space, like the Sun.",
+      "category": "Stellar Physics"
+    },
+    {
+      "id": "ASTRO-04",
+      "term": "Planet",
+      "definition": "Normal meaning: a large body that orbits a star, is round because of gravity, and has cleared most other objects from its orbit. ELI15: It is a big round space object that goes around a star and is the main thing in its path.",
+      "category": "Astronomy Basics"
+    },
+    {
+      "id": "ASTRO-05",
+      "term": "Solar System",
+      "definition": "Normal meaning: a star and everything held by its gravity, including planets, moons, asteroids, and comets. ELI15: It is a star with all the things that circle it.",
+      "category": "Astronomy Basics"
+    },
+    {
+      "id": "ASTRO-06",
+      "term": "Gravity",
+      "definition": "Normal meaning: the force that pulls objects with mass toward one another. ELI15: It is the invisible pull that keeps planets orbiting stars and makes things fall down.",
+      "category": "Physics"
+    },
+    {
+      "id": "ASTRO-07",
+      "term": "Orbit",
+      "definition": "Normal meaning: the curved path one object follows around another because of gravity. ELI15: It is the route a planet takes as it goes around a star.",
+      "category": "Motion"
+    },
+    {
+      "id": "ASTRO-08",
+      "term": "Light Curve",
+      "definition": "Normal meaning: a graph showing how the brightness of a star changes over time. ELI15: It is a line graph of starlight that can reveal tiny dips from planets passing by.",
+      "category": "Observation"
+    },
+    {
+      "id": "ASTRO-09",
+      "term": "Transit",
+      "definition": "Normal meaning: when a planet passes in front of its star from our point of view, causing a small drop in brightness. ELI15: It is like a tiny eclipse when a planet crosses the star.",
+      "category": "Observation"
+    },
+    {
+      "id": "ASTRO-10",
+      "term": "Transit Method",
+      "definition": "Normal meaning: a way to find exoplanets by watching for regular dips in a star's brightness. ELI15: It means looking for a repeating shadow to spot a planet.",
+      "category": "Detection Methods"
+    },
+    {
+      "id": "ASTRO-11",
+      "term": "Radial Velocity",
+      "definition": "Normal meaning: the speed at which a star moves toward or away from us. ELI15: It is how astronomers notice a star wobbling because a planet is tugging on it.",
+      "category": "Detection Methods"
+    },
+    {
+      "id": "ASTRO-12",
+      "term": "Doppler Effect",
+      "definition": "Normal meaning: a shift in wave frequency caused by motion toward or away from the observer. ELI15: It is why sound changes pitch when a siren passes by, and why starlight can shift too.",
+      "category": "Physics"
+    },
+    {
+      "id": "ASTRO-13",
+      "term": "Direct Imaging",
+      "definition": "Normal meaning: a method that captures actual light from a planet by blocking the bright light of its star. ELI15: It is like trying to photograph a firefly beside a lighthouse, but with special tools.",
+      "category": "Detection Methods"
+    },
+    {
+      "id": "ASTRO-14",
+      "term": "Microlensing",
+      "definition": "Normal meaning: a method that uses gravity from a foreground star to bend and magnify light from a background star, revealing planets. ELI15: It is when a star acts like a cosmic magnifying glass.",
+      "category": "Detection Methods"
+    },
+    {
+      "id": "ASTRO-15",
+      "term": "Astrometry",
+      "definition": "Normal meaning: the precise measurement of a star's position in the sky over time. ELI15: It is watching for a tiny star wobble by tracking where the star appears to sit.",
+      "category": "Detection Methods"
+    },
+    {
+      "id": "ASTRO-16",
+      "term": "Habitable Zone",
+      "definition": "Normal meaning: the region around a star where a planet could have liquid water on its surface, if conditions are right. ELI15: It is the 'just right' distance from a star where water might not freeze or boil away.",
+      "category": "Exoplanet Science"
+    },
+    {
+      "id": "ASTRO-17",
+      "term": "Habitable",
+      "definition": "Normal meaning: able to support life as we know it, usually by having the right temperature and conditions. ELI15: It means a place might be comfortable enough for life to exist.",
+      "category": "Exoplanet Science"
+    },
+    {
+      "id": "ASTRO-18",
+      "term": "Habitable Zone Candidate",
+      "definition": "Normal meaning: a planet located in a star's habitable zone, though more evidence is needed to know if it is truly suitable for life. ELI15: It is a planet that might be in the right place, but scientists still have homework to do.",
+      "category": "Exoplanet Science"
+    },
+    {
+      "id": "ASTRO-19",
+      "term": "Supernova",
+      "definition": "Normal meaning: a powerful explosion that happens when certain stars reach the end of their lives. ELI15: It is a star's giant final explosion.",
+      "category": "Stellar Physics"
+    },
+    {
+      "id": "ASTRO-20",
+      "term": "Red Dwarf",
+      "definition": "Normal meaning: a small, cool, long-lasting type of star. ELI15: It is a little star that shines more softly than the Sun.",
+      "category": "Stellar Physics"
+    },
+    {
+      "id": "ASTRO-21",
+      "term": "Barycenter",
+      "definition": "Normal meaning: the shared center of mass around which two objects orbit. ELI15: It is the balance point that a star and planet both circle.",
+      "category": "Physics"
+    },
+    {
+      "id": "ASTRO-22",
+      "term": "Binary Star System",
+      "definition": "Normal meaning: a system where two stars orbit each other. ELI15: It is a pair of stars that are locked together by gravity.",
+      "category": "Stellar Physics"
+    },
+    {
+      "id": "ASTRO-23",
+      "term": "False Positive",
+      "definition": "Normal meaning: something that looks like a planet signal but is actually caused by another source, such as noise or a starspot. ELI15: It is a trick signal that pretends to be a planet.",
+      "category": "Machine Learning"
+    },
+    {
+      "id": "ASTRO-24",
+      "term": "Machine Learning",
+      "definition": "Normal meaning: a type of computing where a model learns patterns from examples instead of being told every rule by hand. ELI15: It is teaching a computer by showing it lots of examples so it can spot patterns on its own.",
+      "category": "Machine Learning"
+    },
+    {
+      "id": "ASTRO-25",
+      "term": "Explainable AI",
+      "definition": "Normal meaning: AI systems designed to show why they made a decision, not just the decision itself. ELI15: It is AI that can show its work, like a good student.",
+      "category": "Machine Learning"
+    },
+    {
+      "id": "ASTRO-26",
+      "term": "Signal-to-Noise Ratio",
+      "definition": "Normal meaning: a measure of how strong a real signal is compared with background noise. ELI15: It tells you whether the important part stands out clearly or gets lost in the messy background.",
+      "category": "Data Analysis"
+    }
+  ]
+}

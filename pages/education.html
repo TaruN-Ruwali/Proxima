@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education Notebook | kAsteria</title>
+<meta name="description" content="Glossary, field notes and theory behind kAsteria's explainable exoplanet classification.">
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/polly.css">
+</head>
+<body data-asset-base="../">
+<div class="app-shell">
+  <div id="app-sidebar-root"></div>
+  <main class="app-main">
+
+    <section class="page-hero">
+      <span class="eyebrow">Time to Learn!</span>
+      <h1>Learn before you <em class="serif-italic">discover</em></h1>
+      <p>Understanding the universe starts with the science behind it — the observation methods, the machine learning, and the reasoning behind explainable AI.</p>
+      <div class="hero-rule"><span></span></div>
+    </section>
+
+    <div class="card" style="margin-bottom:var(--space-5);">
+      <div class="card-title">I. Glossary</div>
+      <p style="color:var(--on-surface-variant);font-size:13.5px;margin-top:-8px;">Key terminology used in planetary transit observation and machine-learning synthesis.</p>
+      <div class="field" style="margin-top:var(--space-3);">
+        <input class="input" id="glossary-search" placeholder="Search the glossary…">
+      </div>
+      <div id="glossary-list"></div>
+    </div>
+
+    <div class="card" style="margin-bottom:var(--space-5);">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="card-title" style="margin-bottom:0;">II. Download the Guide</div>
+        <div style="display:flex;gap:8px;">
+          <button class="icon-btn" id="fact-prev" aria-label="Previous fact">‹</button>
+          <button class="icon-btn" id="fact-next" aria-label="Next fact">›</button>
+        </div>
+      </div>
+      <p style="color:var(--on-surface-variant);font-size:13.5px;margin:8px 0 var(--space-3);">
+ 	Download Our Book: <strong>FROM STARLIGHT TO NEW WORLDS</strong>
+	</p>
+	<div style="margin-top:var(--space-3);">
+	  <a class="btn btn-primary" href="../assets/data/Polly.pdf" download>
+ 	   Download Our Book
+	  </a>
+	</div>
+
+    <div id="app-footer-root"></div>
+  </main>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js" } }
+</script>
+<script type="module">
+  import { mountShell } from '../assets/js/shell.js';
+  mountShell('education');
+</script>
+<script type="module">
+  import { mountPolly } from '../assets/js/polly.js';
+  mountPolly();
+</script>
+<script type="module" src="../assets/js/education.js"></script>
+</body>
+</html>

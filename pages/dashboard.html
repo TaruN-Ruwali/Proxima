@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission Dashboard | kAsteria</title>
+<meta name="description" content="Your kAsteria research workspace — recent datasets, quick links into Explorer and Analysis Lab.">
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/polly.css">
+</head>
+<body data-asset-base="../">
+<div class="app-shell">
+  <div id="app-sidebar-root"></div>
+  <main class="app-main">
+
+    <section class="dash-hero page-hero">
+      <canvas class="hero-orb" data-planet3d="solid" data-accent="e8b94a"></canvas>
+      <h1>Welcome to kAsteria</h1>
+      <p>Your research workspace for explainable-AI-powered exoplanet discovery. Upload a Kepler dataset, or explore the educational resources to understand the science behind the model.</p>
+      <div class="hero-rule"><span></span></div>
+    </section>
+
+    <div class="grid-2" style="margin-bottom:var(--space-5);">
+      <div class="card" id="recent-dataset-card"></div>
+      <div class="card">
+        <div class="card-title">🚀 Ready to begin?</div>
+        <p style="color:var(--on-surface-variant);font-size:13.5px;">Analyze your first dataset to generate real predictions, explainability breakdowns and a downloadable mission report.</p>
+        <a class="btn btn-primary" href="analysis.html">Go to Analysis Lab →</a>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">📜 Recent activity</div>
+        <div id="history-list"></div>
+        <div id="history-empty" class="empty-state" style="padding:var(--space-3) 0;" hidden>
+          <p style="margin:0;">No activity yet — uploads and analyses will show up here.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🖥 Run locally</div>
+        <p style="color:var(--on-surface-variant);font-size:13.5px;">Want to explore the project yourself? The full Jupyter notebook — preprocessing, feature engineering, and model experimentation — runs locally with Python.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a class="btn btn-sm" href="https://github.com/Nightmare-De9/kAsteria/blob/main/notebooks/kAsteria_Colab.ipynb" target="_blank" rel="noopener">Download .ipynb ↗</a>
+          <a class="btn btn-sm" href="education.html">Education modules</a>
+          <a class="btn btn-sm" href="about.html">About the mission</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="app-footer-root"></div>
+  </main>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js" } }
+</script>
+<script type="module">
+  import { mountShell } from '../assets/js/shell.js';
+  mountShell('dashboard');
+</script>
+<script type="module">
+  import { mountPolly } from '../assets/js/polly.js';
+  mountPolly();
+</script>
+<script type="module">
+  import { mountAllPlanets } from '../assets/js/planet3d.js';
+  mountAllPlanets();
+</script>
+<script type="module" src="../assets/js/dashboard.js"></script>
+</body>
+</html>

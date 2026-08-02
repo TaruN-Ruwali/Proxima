@@ -1,0 +1,10 @@
+{
+  "project": "k-Asteria",
+  "model": "CatBoostClassifier",
+  "target": "koi_disposition",
+  "positive_class": "FALSE POSITIVE",
+  "selected_feature_count": 83,
+  "selected_features_file": "selected_features.json",
+  "model_file": "koi_catboost.cbm",
+  "median_file": "train_medians.joblib"
+}

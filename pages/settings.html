@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings | kAsteria</title>
+<meta name="description" content="Personalize your kAsteria experience — appearance, accessibility, motion and layout.">
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/polly.css">
+</head>
+<body data-asset-base="../">
+<div class="app-shell">
+  <div id="app-sidebar-root"></div>
+  <main class="app-main">
+
+    <section class="page-hero">
+      <span class="eyebrow">System configuration</span>
+      <h1>Settings</h1>
+      <p>Personalize your kAsteria experience. Adjust visual fidelity, accessibility parameters, and the density of your workspace — everything here applies instantly, on every page.</p>
+      <div class="hero-rule"><span></span></div>
+    </section>
+
+    <div class="card" style="margin-bottom:var(--space-4);">
+      <div class="card-title">I. Visual identity — Appearance</div>
+      <p style="color:var(--on-surface-variant);font-size:13px;margin-top:-6px;">Switch environmental light modes to suit your research surroundings.</p>
+      <div class="theme-swatch-row" style="margin-top:var(--space-3);">
+        <div class="theme-swatch" data-theme="light">
+          <div class="swatch-preview" style="background:#faf7f0;border:1px solid #d8d5cf;"></div>
+          Offwhite theme
+        </div>
+        <div class="theme-swatch" data-theme="dark">
+          <div class="swatch-preview" style="background:#050506;border:1px solid #302f33;"></div>
+          Deep Space theme
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:var(--space-4);">
+      <div class="card-title">II. Universal access — Accessibility</div>
+      <div class="setting-row">
+        <div class="copy"><strong>Larger text</strong><p>Scale system-wide typography for increased legibility.</p></div>
+        <label class="switch"><input type="checkbox" id="sw-textsize"><span class="track"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="copy"><strong>Higher contrast</strong><p>Maximize contrast between text and canvas elements.</p></div>
+        <label class="switch"><input type="checkbox" id="sw-contrast"><span class="track"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="copy"><strong>Reduced transparency</strong><p>Minimize glassmorphism and overlay blur effects.</p></div>
+        <label class="switch"><input type="checkbox" id="sw-transparency"><span class="track"></span></label>
+      </div>
+      <div class="setting-row">
+        <div class="copy"><strong>Keyboard navigation support</strong><p>Enhanced visual focus indicators for non-pointer input.</p></div>
+        <label class="switch"><input type="checkbox" id="sw-kbnav"><span class="track"></span></label>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:var(--space-4);">
+      <div class="card-title">III. Kinetics — Motion</div>
+      <p style="color:var(--on-surface-variant);font-size:13px;margin-top:-6px;">Motion helps convey hierarchy, but can be disabled to meet WCAG 2.1 criteria for vestibular disorders.</p>
+      <div class="setting-row">
+        <div class="copy"><strong>Reduced motion</strong><p>Turns off ambient animation, 3D drift, and scan-line effects site-wide.</p></div>
+        <label class="switch"><input type="checkbox" id="sw-motion"><span class="track"></span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">IV. Architecture — Interface</div>
+      <p style="color:var(--on-surface-variant);font-size:13px;margin-top:-6px;">Optimize the data density of your research dashboard.</p>
+      <div class="setting-row">
+        <div class="copy"><strong>Compact layout</strong><p>Reduces vertical whitespace across all research cards.</p></div>
+        <label class="switch"><input type="checkbox" id="sw-density"><span class="track"></span></label>
+      </div>
+    </div>
+
+    <p class="eyebrow" style="margin-top:var(--space-4);">Scientific note #029-A — preferences are stored locally in your browser, not on a server.</p>
+
+    <div id="app-footer-root"></div>
+  </main>
+</div>
+
+<script type="module">
+  import { mountShell } from '../assets/js/shell.js';
+  mountShell('settings');
+</script>
+<script type="module">
+  import { mountPolly } from '../assets/js/polly.js';
+  mountPolly();
+</script>
+<script type="module" src="../assets/js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="kAsteria — Explainable AI for exoplanet discovery, built on the Kepler Space Telescope's photometric data.">
+  <title>kAsteria — Kepler Space Telescope</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/logo.png">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/landing.css">
+  <link rel="stylesheet" href="assets/css/polly.css">
+  <style>
+    /* ============================================================
+       kX — Top navigation header (adapted from code.html)
+       ============================================================ */
+    :root{
+      --kx-bg: #0b0b0d;
+      --kx-ink: #f5f4ee;
+      --kx-ink-dim: rgba(245,244,238,0.62);
+      --kx-line: rgba(245,244,238,0.14);
+      --kx-torch-radius: 460px; /* increased from the 250px in code.html */
+    }
+    .kx-nav{
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px clamp(20px, 4vw, 48px);
+      background: rgba(11,11,13,0.35);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--kx-line);
+    }
+    .kx-nav-brand{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Fraunces", serif;
+      font-weight: 500;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      color: var(--kx-ink);
+      text-decoration: none;
+    }
+    .kx-nav-brand img{ height: 28px; width: auto; display:block; }
+    .kx-nav-links{
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+      margin: 0; padding: 0;
+    }
+    .kx-nav-links a{
+      font-family: "Inter", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--kx-ink-dim);
+      text-decoration: none;
+      padding-bottom: 4px;
+      border-bottom: 1px solid transparent;
+      transition: color .25s ease, border-color .25s ease;
+    }
+    .kx-nav-links a:hover,
+    .kx-nav-links a.is-active{
+      color: var(--kx-ink);
+      border-color: var(--kx-ink);
+    }
+    .kx-nav-cta{
+      font-family: "Inter", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #0b0b0d;
+      background: var(--kx-ink);
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 2px;
+      white-space: nowrap;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .kx-nav-cta:hover{ transform: scale(0.96); opacity: 0.9; }
+    .kx-nav-toggle{
+      display: none;
+      background: none;
+      border: 1px solid var(--kx-line);
+      color: var(--kx-ink);
+      width: 36px; height: 36px;
+      align-items: center; justify-content: center;
+      border-radius: 2px;
+    }
+    @media (max-width: 860px){
+      .kx-nav-links{ display: none; }
+      .kx-nav-toggle{ display: inline-flex; }
+    }
+
+    /* ============================================================
+       kX — Torch overlay effect (copied from code.html's
+       .mouse-scanner-overlay technique, radius increased, and
+       repurposed as a full-viewport flashlight-in-the-dark mask)
+       ============================================================ */
+    #torch-overlay{
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      pointer-events: none;
+      background: rgba(4, 5, 10, 0.86);
+      opacity: 0;
+      transition: opacity .5s ease;
+      mask-image: radial-gradient(circle var(--kx-torch-radius) at var(--tx, 50%) var(--ty, 40%), transparent 0%, transparent 42%, rgba(0,0,0,0.55) 72%, black 100%);
+      -webkit-mask-image: radial-gradient(circle var(--kx-torch-radius) at var(--tx, 50%) var(--ty, 40%), transparent 0%, transparent 42%, rgba(0,0,0,0.55) 72%, black 100%);
+    }
+    #torch-overlay.is-active{ opacity: 1; }
+    body.kx-torch-on{ cursor: none; }
+    body.kx-torch-on a,
+    body.kx-torch-on button{ cursor: none; }
+
+    /* Model torch cursor — replaces the plain square/dot pointer */
+    #custom-cursor.torch-cursor-wrap{
+      position: fixed;
+      top: 0; left: 0;
+      width: 0; height: 0;
+      z-index: 70;
+      pointer-events: none;
+      transform: translate(-1000px,-1000px);
+      will-change: transform;
+    }
+    .torch-glow{
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 340px; height: 340px;
+      transform: translate(-50%,-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,214,150,0.20) 0%, rgba(255,190,110,0.08) 38%, transparent 70%);
+      filter: blur(2px);
+    }
+    .torch-icon{
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 30px; height: 30px;
+      transform: translate(-50%,-50%) rotate(var(--torch-angle, -35deg));
+      transform-origin: 50% 50%;
+      filter: drop-shadow(0 0 6px rgba(255,190,110,0.65));
+      transition: transform .12s ease-out;
+    }
+    .torch-icon .torch-beam{ opacity: 0.85; }
+
+    /* ============================================================
+       kX — Distant galaxies (far-off background layer)
+       ============================================================ */
+    .deep-galaxies{
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .deep-galaxies .galaxy{
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.5;
+      filter: blur(1px);
+      animation: kx-galaxy-drift 60s ease-in-out infinite;
+    }
+    .deep-galaxies .galaxy::before{
+      content:"";
+      position: absolute; inset: -40%;
+      border-radius: 50%;
+      filter: blur(18px);
+      background: inherit;
+      opacity: 0.55;
+    }
+    .g1{ top: 8%; left: 12%; width: 180px; height: 90px;
+      background: radial-gradient(ellipse at center, rgba(180,190,255,0.55), rgba(120,110,200,0.18) 45%, transparent 75%);
+      transform: rotate(-18deg); animation-duration: 70s; }
+    .g2{ top: 62%; left: 78%; width: 240px; height: 120px;
+      background: radial-gradient(ellipse at center, rgba(255,205,170,0.45), rgba(210,120,150,0.15) 45%, transparent 75%);
+      transform: rotate(22deg); animation-duration: 85s; animation-delay: -20s; }
+    .g3{ top: 22%; left: 82%; width: 130px; height: 70px;
+      background: radial-gradient(ellipse at center, rgba(170,230,255,0.4), rgba(120,170,220,0.12) 45%, transparent 75%);
+      transform: rotate(-8deg); animation-duration: 55s; animation-delay: -10s; }
+    .g4{ top: 78%; left: 20%; width: 160px; height: 80px;
+      background: radial-gradient(ellipse at center, rgba(255,220,190,0.35), rgba(200,140,110,0.1) 45%, transparent 75%);
+      transform: rotate(12deg); animation-duration: 95s; animation-delay: -35s; }
+    .deep-galaxies .stars-far{
+      position:absolute; inset:0;
+      background-image:
+        radial-gradient(1px 1px at 15% 25%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 35% 65%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 55% 15%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(1px 1px at 72% 45%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1px 1px at 88% 78%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1px 1px at 25% 88%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(1px 1px at 92% 12%, rgba(255,255,255,0.45), transparent);
+      opacity: 0.6;
+    }
+    @keyframes kx-galaxy-drift{
+      0%, 100%{ transform: translate(0,0) rotate(0deg) scale(1); }
+      50%{ transform: translate(-14px, 10px) rotate(4deg) scale(1.05); }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .deep-galaxies .galaxy{ animation: none; }
+    }
+  </style>
+  <script>
+    // Reset to the top of the page on every load, including reloads and
+    // back/forward navigation — the browser's automatic scroll restoration
+    // (and bfcache restores) would otherwise drop the visitor back into
+    // whatever section they were on before, out of sync with the 3D model's
+    // section-driven pose. This has to run before first paint, so it lives
+    // inline in <head> rather than in main.js.
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+  </script>
+</head>
+<body data-asset-base="">
+  <!-- Top Navigation Header (adapted from code.html) -->
+  <nav class="kx-nav" aria-label="Primary">
+    <a href="#hero" class="kx-nav-brand">
+      <img src="assets/img/logo.png" alt="kAsteria Logo">
+      <span>kAsteria</span>
+    </a>
+    <ul class="kx-nav-links">
+      <li><a href="pages/dashboard.html">Dashboard</a></li>
+      <li><a href="pages/explorer.html">Explorer</a></li>
+      <li><a href="pages/analysis.html">Analysis</a></li>
+      <li><a href="pages/education.html">Education</a></li>
+      <li><a href="pages/about.html">About</a></li>
+    </ul>
+    <a href="pages/dashboard.html" class="kx-nav-cta">Launch Mission</a>
+    <button class="kx-nav-toggle" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </nav>
+
+  <!-- Model Torch Cursor (replaces the previous dot/ring pointer) -->
+  <div id="custom-cursor" class="torch-cursor-wrap" aria-hidden="true">
+    <div class="torch-glow"></div>
+    <svg class="torch-icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+      <g class="torch-beam">
+        <path d="M24 4 L38 22 L10 22 Z" fill="url(#torchBeamGrad)"/>
+      </g>
+      <rect x="19" y="20" width="10" height="9" rx="1.5" fill="#d8d3c7" stroke="#2a2a2b" stroke-width="1"/>
+      <rect x="20.5" y="28" width="7" height="14" rx="2" fill="#3a393a" stroke="#151516" stroke-width="1"/>
+      <rect x="21.5" y="30.5" width="5" height="3" fill="#5a5952"/>
+      <rect x="21.5" y="35" width="5" height="3" fill="#5a5952"/>
+      <circle cx="24" cy="24.5" r="3.4" fill="#fff6e0"/>
+      <defs>
+        <radialGradient id="torchBeamGrad" cx="50%" cy="100%" r="100%">
+          <stop offset="0%" stop-color="#ffe6b0" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#ffe6b0" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- Torch overlay: dims the viewport except a circle of light around the cursor -->
+  <div id="torch-overlay" aria-hidden="true"></div>
+
+  <!-- Part-name tooltip: follows the cursor while hovering a 3D component -->
+  <div id="part-tooltip" class="part-tooltip" aria-hidden="true"></div>
+
+  <!-- Distant galaxies, far off in the background -->
+  <div class="deep-galaxies" aria-hidden="true">
+    <div class="stars-far"></div>
+    <span class="galaxy g1"></span>
+    <span class="galaxy g2"></span>
+    <span class="galaxy g3"></span>
+    <span class="galaxy g4"></span>
+  </div>
+
+  <!-- Fixed 3D Space Background & Telescope Canvas -->
+  <canvas id="telescope-canvas"></canvas>
+
+  <!-- Theme Toggle -->
+  <button id="theme-toggle" aria-label="Toggle dark mode">
+    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"/>
+      <line x1="12" y1="1" x2="12" y2="3"/>
+      <line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/>
+      <line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+    </svg>
+  </button>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-container">
+      <div class="loader-ring"></div>
+      <div class="loader-text">Loading Kepler</div>
+      <div class="loader-progress"><span id="load-percent">0</span>%</div>
+    </div>
+  </div>
+
+  <!-- Page Content Scroll Wrapper -->
+  <main id="content">
+    <!-- SECTION 1: HERO -->
+    <section id="hero" class="section hero-section">
+      <div class="scroll-hint" aria-hidden="true">
+        <div class="scroll-line"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE SIGNAL -->
+    <section id="section-signal" class="section editorial-section">
+      <div class="section-container signal-container">
+        <h2 class="display-large signal-headline">
+          Everything begins with a <span class="elegant-word">signal</span>.
+        </h2>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THE CHALLENGE -->
+    <section id="section-challenge" class="section editorial-section">
+      <div class="section-container challenge-container">
+        <div class="challenge-content">
+          <h2 class="display-large challenge-headline">
+            The universe doesn't reveal its <span class="elegant-word">secrets</span> easily.
+          </h2>
+          <div class="mission-block">
+            <h3 class="meet-text">Meet <span class="huge-kasteria">kAsteria</span></h3>
+            <p class="body-large">Explainable AI for exoplanet discovery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3B: EXPLORE THE MISSION BANNER -->
+    <section id="section-explore" class="section explore-section">
+      <div class="section-container explore-container">
+        <a href="#section-features" class="explore-mission-banner">
+          <span class="banner-line"></span>
+          <span class="banner-text">Explore the Mission</span>
+          <span class="banner-line"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FEATURES (Orbiting labels around a rendered exoplanet) -->
+    <section id="section-features" class="section features-section">
+      <div class="section-container features-container">
+        <div class="features-heading">
+          <span class="eyebrow">04 — Capabilities</span>
+          <h2 class="display-large">A world of <span class="elegant-word">signal</span>, mapped.</h2>
+        </div>
+
+        <div class="planet-stage" id="planet-stage">
+          <div class="planet-orbit-ring"></div>
+          <div class="planet-core">
+            <div class="planet-clouds"></div>
+            <div class="planet-terminator"></div>
+            <div class="planet-atmosphere"></div>
+            <div class="planet-stat" id="planet-stat">
+              <span class="stat-value" id="stat-value">0.92</span>
+              <span class="stat-label">F1 score</span>
+            </div>
+          </div>
+
+          <!-- Orbiting Feature Nodes (true 3D sphere placement, set via JS) -->
+          <div class="node-field" id="node-field">
+            <div class="feature-node" data-index="0"><span class="node-dot"></span>Explainability</div>
+            <div class="feature-node" data-index="1"><span class="node-dot"></span>Predictions</div>
+            <div class="feature-node" data-index="2"><span class="node-dot"></span>Analytics</div>
+            <div class="feature-node" data-index="3"><span class="node-dot"></span>Dashboard</div>
+            <div class="feature-node" data-index="4"><span class="node-dot"></span>Reports</div>
+            <div class="feature-node" data-index="5"><span class="node-dot"></span>Explorer</div>
+            <div class="feature-node" data-index="6"><span class="node-dot"></span>Education</div>
+          </div>
+        </div>
+
+        <!-- Polly Mascot -->
+        <div class="polly-wrapper" id="polly-wrapper">
+          <div class="polly-speech-bubble" id="polly-speech">
+            Hey, I'm Polly! About our f1, um... We got 0.99 With FPFlags and 0.92 Without it! So, don't be confused, my friend!
+          </div>
+          <img src="assets/img/mascot.png" alt="Polly Mascot" class="polly-avatar" id="polly-avatar">
+          <div class="polly-caption">Polly — Mission Guide</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: BUILD FOR DISCOVERY -->
+    <section id="section-discovery" class="section discovery-section">
+      <div class="section-container discovery-container">
+        <div class="discovery-center-title">
+          <span class="eyebrow">05 — Foundations</span>
+          <h2 class="display-large center-heading">Built for discovery</h2>
+        </div>
+
+        <div class="discovery-surround-grid">
+          <div class="discovery-card top-left-card" data-part="0">
+            <span class="card-number">01</span>
+            <h3 class="headline-medium">NASA Kepler Dataset</h3>
+            <p class="body-medium">Trained on 17+ quarters of raw photometric flux measurements.</p>
+          </div>
+
+          <div class="discovery-card top-right-card" data-part="1">
+            <span class="card-number">02</span>
+            <h3 class="headline-medium">Research-first design</h3>
+            <p class="body-medium">Built for astrophysicists, planetary researchers, and space enthusiasts.</p>
+          </div>
+
+          <div class="discovery-card bottom-left-card" data-part="2">
+            <span class="card-number">03</span>
+            <h3 class="headline-medium">Open source</h3>
+            <p class="body-medium">Fully transparent algorithms and reproducible data pipelines.</p>
+          </div>
+
+          <div class="discovery-card bottom-right-card" data-part="3">
+            <span class="card-number">04</span>
+            <h3 class="headline-medium">Explainable AI</h3>
+            <p class="body-medium">Feature attribution and attention maps for exoplanet validation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: BREAKDOWN SPACE (question sticks only within this section) -->
+    <section id="section-breakdown" class="section breakdown-section">
+      <div class="pinned-question-container" id="pinned-question-container">
+        <span class="small-decoding-text" id="decoding-subtext">Somewhere in the data... another world is waiting.</span>
+        <h2 class="display-large cta-question" id="decoding-question">Will you be the first to find it?</h2>
+      </div>
+    </section>
+
+    <!-- SECTION 7: GAME CHARACTER SELECTOR -->
+    <section id="section-selector" class="section selector-section">
+      <div class="section-container selector-container">
+        <span class="eyebrow">Select destination</span>
+
+        <div class="game-selector-wrapper">
+          <div class="selector-controls">
+            <button class="selector-arrow prev-arrow" id="selector-prev" aria-label="Previous option">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+
+            <div class="character-stage">
+              <!-- Option 0: Education -->
+              <div class="character-card" id="char-card-0" data-index="0">
+                <div class="char-icon star-icon">⭐</div>
+                <h3 class="char-title">Education</h3>
+                <a href="pages/education.html" class="char-action-btn">Launch mission →</a>
+              </div>
+
+              <!-- Option 1 (Default Active): Dashboard -->
+              <div class="character-card active" id="char-card-1" data-index="1">
+                <div class="char-icon logo-icon">
+                  <img src="assets/img/logo.png" alt="kAsteria Logo" class="char-logo-img">
+                </div>
+                <h3 class="char-title">Dashboard</h3>
+                <a href="pages/dashboard.html" class="char-action-btn primary-btn">Enter dashboard →</a>
+              </div>
+
+              <!-- Option 2: About Us -->
+              <div class="character-card" id="char-card-2" data-index="2">
+                <div class="char-icon earth-icon">🌍</div>
+                <h3 class="char-title">About us</h3>
+                <a href="pages/about.html" class="char-action-btn">Explore team →</a>
+              </div>
+            </div>
+
+            <button class="selector-arrow next-arrow" id="selector-next" aria-label="Next option">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+
+          <div class="selector-indicators">
+            <span class="indicator-dot" data-index="0"></span>
+            <span class="indicator-dot active" data-index="1"></span>
+            <span class="indicator-dot" data-index="2"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer">
+      <div class="footer-container">
+        <nav class="footer-links" aria-label="Site navigation">
+          <a href="pages/dashboard.html">Dashboard</a>
+          <a href="pages/explorer.html">Dataset Explorer</a>
+          <a href="pages/analysis.html">Analysis Lab</a>
+          <a href="pages/education.html">Education Notebook</a>
+          <a href="pages/about.html">About Us</a>
+          <a href="pages/settings.html">Settings</a>
+        </nav>
+        <p class="footer-text">Made by Aditya Mohapatra and Vishwajith S.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="assets/js/landing-main.js"></script>
+  <script type="module">
+    import { mountPolly } from './assets/js/polly.js';
+    mountPolly();
+  </script>
+
+  <script>
+    // Torch overlay + model-torch cursor
+    (function () {
+      var root = document.documentElement;
+      var body = document.body;
+      var overlay = document.getElementById('torch-overlay');
+      var cursor = document.getElementById('custom-cursor');
+      var icon = cursor ? cursor.querySelector('.torch-icon') : null;
+
+      var lastX = 0, lastY = 0, hasPointer = false;
+
+      function isFinePointer() {
+        return window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+      }
+
+      if (!isFinePointer()) {
+        // Touch devices: skip the torch cursor/overlay entirely.
+        if (cursor) cursor.style.display = 'none';
+        if (overlay) overlay.style.display = 'none';
+        return;
+      }
+
+      function onMove(e) {
+        var x = e.clientX;
+        var y = e.clientY;
+
+        root.style.setProperty('--tx', x + 'px');
+        root.style.setProperty('--ty', y + 'px');
+
+        if (cursor) {
+          cursor.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+        }
+        if (icon) {
+          var dx = x - lastX, dy = y - lastY;
+          if (Math.hypot(dx, dy) > 2) {
+            var angle = Math.atan2(dy, dx) * (180 / Math.PI) + 90;
+            icon.style.setProperty('--torch-angle', angle + 'deg');
+          }
+        }
+        lastX = x; lastY = y;
+
+        if (!hasPointer) {
+          hasPointer = true;
+          if (overlay) overlay.classList.add('is-active');
+          body.classList.add('kx-torch-on');
+        }
+      }
+
+      function onLeave() {
+        hasPointer = false;
+        if (overlay) overlay.classList.remove('is-active');
+        body.classList.remove('kx-torch-on');
+      }
+
+      window.addEventListener('pointermove', onMove, { passive: true });
+      window.addEventListener('pointerdown', onMove, { passive: true });
+      document.addEventListener('mouseleave', onLeave);
+      window.addEventListener('blur', onLeave);
+    })();
+
+    // Mobile nav toggle
+    (function () {
+      var toggle = document.querySelector('.kx-nav-toggle');
+      var links = document.querySelector('.kx-nav-links');
+      if (!toggle || !links) return;
+      toggle.addEventListener('click', function () {
+        var open = links.style.display === 'flex';
+        links.style.display = open ? 'none' : 'flex';
+        links.style.cssText += open
+          ? ''
+          : 'position:fixed;top:64px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:18px;padding:24px clamp(20px,4vw,48px);background:rgba(11,11,13,0.96);border-bottom:1px solid var(--kx-line);';
+      });
+    })();
+  </script>
+</body>
+</html>

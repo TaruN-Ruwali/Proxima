@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dataset Explorer | kAsteria</title>
+<meta name="description" content="Upload and explore real Kepler / TESS KOI datasets entirely in your browser.">
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/polly.css">
+</head>
+<body data-asset-base="../">
+<div class="app-shell">
+  <div id="app-sidebar-root"></div>
+  <main class="app-main">
+
+    <section class="page-hero">
+      <h1>Dataset Explorer</h1>
+      <p>Filter, validate and isolate signals from real Kepler / TESS photometric datasets. Nothing here is simulated — load a CSV to begin.</p>
+      <div class="hero-rule"><span></span></div>
+    </section>
+
+    <div class="grid-2" style="grid-template-columns:2fr 1fr;margin-bottom:var(--space-5);">
+      <div class="card">
+        <div class="card-title">📥 Primary ingestion</div>
+        <div class="dropzone" id="dropzone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>
+          <p>Drop a Kepler / TESS KOI <strong>.csv</strong> file here</p>
+          <p class="eyebrow" style="margin:6px 0 14px;">Parsed entirely in your browser — nothing is uploaded anywhere</p>
+          <button class="btn btn-primary btn-sm" type="button">Browse files</button>
+        </div>
+        <input type="file" id="file-input" accept=".csv,.tsv,.txt" hidden>
+      </div>
+      <div class="card">
+        <div class="card-title">📊 Validation metrics</div>
+        <div id="validation-metrics"></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input class="input" id="search-input" placeholder="Search by star name, KOI identifier, coordinates, or any field…">
+      </div>
+    </div>
+    <div class="chip-row" style="margin-bottom:var(--space-3);">
+      <div class="chip-row" id="disposition-chips" style="flex:1;"></div>
+      <span class="eyebrow">Sort by</span>
+      <select class="input" id="sort-select" style="width:auto;padding:8px 12px;font-size:12px;"></select>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <span class="row-count-label" id="row-count-label"></span>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-sm" id="analyze-btn" disabled>📈 Analyze dataset</button>
+        <button class="btn btn-sm" id="download-btn" disabled>⬇ Download filtered CSV</button>
+        <button class="btn btn-sm" id="clear-btn">🗑 Clear workspace</button>
+      </div>
+    </div>
+
+    <div class="table-wrap" id="table-wrap"></div>
+
+    <div id="app-footer-root"></div>
+  </main>
+</div>
+
+<aside id="detail-panel">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-3);">
+    <span class="eyebrow">Observation details</span>
+    <button class="icon-btn" id="detail-panel-close" aria-label="Close">✕</button>
+  </div>
+  <div id="detail-panel-body"></div>
+</aside>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js" } }
+</script>
+<script type="module">
+  import { mountShell } from '../assets/js/shell.js';
+  mountShell('explorer');
+</script>
+<script type="module">
+  import { mountPolly } from '../assets/js/polly.js';
+  mountPolly();
+</script>
+<script type="module" src="../assets/js/explorer.js"></script>
+</body>
+</html>

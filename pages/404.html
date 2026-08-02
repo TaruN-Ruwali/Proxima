@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost in Space | kAsteria</title>
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/polly.css">
+</head>
+<body data-asset-base="../">
+<div class="app-shell">
+  <div id="app-sidebar-root"></div>
+  <main class="app-main">
+    <section class="lost-scene">
+      <canvas class="hero-orb" data-planet3d="wireframe" data-accent="e8b94a" style="position:relative;left:calc(50% - 90px);top:0;width:180px;height:180px;margin:0 auto 24px;"></canvas>
+      <span class="eyebrow">Error 404 / Anomaly detected</span>
+      <h1 class="serif-italic">Lost in Space.</h1>
+      <p style="color:var(--on-surface-variant);max-width:440px;margin:0 auto var(--space-4);">The page you're looking for couldn't be found. Maybe it's still waiting to be discovered.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a class="btn btn-primary" href="../index.html">Return home</a>
+        <a class="btn" href="dashboard.html">Go to dashboard</a>
+      </div>
+      <p class="serif-italic" style="margin-top:var(--space-6);color:var(--on-surface-variant);">"Even the greatest astronomers sometimes look in the wrong direction."</p>
+      <p class="coords">RA: 14h 29m 43s &nbsp; DEC: -62° 40' 46"</p>
+    </section>
+    <div id="app-footer-root"></div>
+  </main>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js" } }
+</script>
+<script type="module">
+  import { mountShell } from '../assets/js/shell.js';
+  mountShell('');
+</script>
+<script type="module">
+  import { mountPolly } from '../assets/js/polly.js';
+  mountPolly();
+</script>
+<script type="module">
+  import { mountAllPlanets } from '../assets/js/planet3d.js';
+  mountAllPlanets();
+</script>
+</body>
+</html>

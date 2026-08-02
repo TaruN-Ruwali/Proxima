@@ -1,0 +1,1074 @@
+{
+  "name": "Polly",
+  "role": "Mission Guide",
+  "version": "2.0",
+  "greeting": "Hey, I'm Polly! Ask me about exoplanets, the Kepler mission, how kAsteria works, or how to use any page here.",
+  "fallback": "I don't have a solid answer for that one yet — try asking about Kepler, transit photometry, dispositions, XAI, or how to use the Explorer/Analysis Lab. You can also check the Education Notebook for the full glossary.",
+  "topics": [
+    {
+      "id": "kepler-mission",
+      "keywords": [
+        "kepler",
+        "mission",
+        "telescope",
+        "nasa",
+        "spacecraft",
+        "photometer"
+      ],
+      "answer": "The Kepler Space Telescope launched in 2009 and stared at one patch of sky in Cygnus, monitoring over 150,000 stars at once for more than four years. It measured tiny dips in starlight to catch planets passing in front of their stars — that's where kAsteria's entire training dataset comes from."
+    },
+    {
+      "id": "transit-photometry",
+      "keywords": [
+        "transit",
+        "photometry",
+        "dimming",
+        "brightness dip",
+        "how do we find planets",
+        "detect exoplanet"
+      ],
+      "answer": "Transit photometry detects a planet by the shadow it casts. As a planet crosses in front of its star from our point of view, the star's brightness drops by a tiny, repeating amount — sometimes less than 0.01%. kAsteria looks for that periodic dip pattern in the light curve."
+    },
+    {
+      "id": "light-curve",
+      "keywords": [
+        "light curve",
+        "flux",
+        "graph",
+        "brightness over time"
+      ],
+      "answer": "A light curve is a plot of a star's brightness over time. It's the raw language kAsteria's models read — a clean, periodic, U-shaped dip usually means a transit; noise, single dips, or V-shaped dips often mean something else (a binary star, instrument noise, or a grazing eclipse)."
+    },
+    {
+      "id": "koi",
+      "keywords": [
+        "koi",
+        "kepler object of interest",
+        "what is a koi"
+      ],
+      "answer": "A KOI (Kepler Object of Interest) is any signal in the Kepler data that looked enough like a transit to be worth investigating. Not every KOI is a real planet — kAsteria's job is to classify each one as a confirmed planet, a planet candidate, or a false positive."
+    },
+    {
+      "id": "disposition",
+      "keywords": [
+        "disposition",
+        "candidate",
+        "confirmed",
+        "false positive",
+        "classification label"
+      ],
+      "answer": "Disposition is the verdict on a KOI. 'CONFIRMED' means follow-up observation verified a real planet. 'CANDIDATE' means it still looks planet-like but hasn't been independently confirmed. 'FALSE POSITIVE' means the signal was actually a binary star, instrument artifact, or other non-planet cause."
+    },
+    {
+      "id": "false-positive-causes",
+      "keywords": [
+        "why false positive",
+        "eclipsing binary",
+        "instrument noise",
+        "causes of false positive"
+      ],
+      "answer": "Most false positives come from eclipsing binary stars (two stars orbiting each other), background stars blended in the same pixel, or instrumental artifacts. Part of kAsteria's job is separating these from genuine planetary transits using the shape, depth and consistency of the dip."
+    },
+    {
+      "id": "xai",
+      "keywords": [
+        "xai",
+        "explainable ai",
+        "black box",
+        "why explainable",
+        "interpretability"
+      ],
+      "answer": "Explainable AI (XAI) means the model shows its work instead of just outputting a label. kAsteria surfaces feature attributions — which measurements (transit depth, duration, stellar radius, signal-to-noise) drove a given classification — so a researcher can sanity-check the decision instead of trusting a black box."
+    },
+    {
+      "id": "kasteria-model",
+      "keywords": [
+        "model",
+        "architecture",
+        "how does kasteria work",
+        "ensemble",
+        "cascade",
+        "algorithm"
+      ],
+      "answer": "kAsteria's production pipeline is a two-stage cascaded binary classifier: an ensemble of XGBoost, LightGBM and Random Forest models first separates likely candidates from false positives, then a second stage refines candidates into confirmed vs. not-yet-confirmed. On top of that sits GOAT (Generative Orchestrated Anomaly Transformation), a newer architecture targeting F1 scores above 0.98."
+    },
+    {
+      "id": "goat",
+      "keywords": [
+        "goat",
+        "generative orchestrated anomaly transformation"
+      ],
+      "answer": "GOAT stands for Generative Orchestrated Anomaly Transformation — kAsteria's next-generation architecture built to push past the ensemble baseline, targeting an F1 score above 0.98 on held-out Kepler data."
+    },
+    {
+      "id": "f1-score",
+      "keywords": [
+        "f1",
+        "f1 score",
+        "accuracy",
+        "how accurate",
+        "performance metric"
+      ],
+      "answer": "F1 score balances precision (how many predicted planets are real) and recall (how many real planets were found). It matters more than raw accuracy here because false positives vastly outnumber real planets in the raw data, so a model can look 'accurate' while missing almost every planet."
+    },
+    {
+      "id": "false-positive-flag",
+      "keywords": [
+        "fpflag",
+        "fp flag",
+        "0.99",
+        "0.92",
+        "with and without"
+      ],
+      "answer": "kAsteria's ensemble reaches roughly 0.99 F1 when it's allowed to use NASA's own pre-computed false-positive flags (fpflags) as input features, and about 0.92 F1 without them — i.e. learning to spot false positives from the raw light curve shape alone, which is the harder and more general problem."
+    },
+    {
+      "id": "habitable-zone",
+      "keywords": [
+        "habitable zone",
+        "goldilocks",
+        "liquid water"
+      ],
+      "answer": "The habitable zone is the range of distances from a star where a planet could hold liquid water on its surface — not too hot, not too cold. It's one of several context clues (alongside planet radius and stellar type) used when discussing whether a candidate could be Earth-like."
+    },
+    {
+      "id": "stellar-parameters",
+      "keywords": [
+        "teff",
+        "effective temperature",
+        "stellar radius",
+        "orbital period",
+        "koi_period"
+      ],
+      "answer": "A few recurring columns in Kepler data: koi_period (orbital period in days), koi_prad (planet radius in Earth radii), koi_teq (equilibrium temperature), and teff (the host star's effective temperature in Kelvin). These feed directly into kAsteria's feature set."
+    },
+    {
+      "id": "explorer-page",
+      "keywords": [
+        "explorer",
+        "upload csv",
+        "dataset explorer",
+        "how do I upload"
+      ],
+      "answer": "On the Dataset Explorer, drag a real CSV (like NASA's Kepler cumulative KOI table) into the ingestion zone or click to browse. It's parsed entirely in your browser — nothing is uploaded to a server. Once loaded you can search, filter by disposition, sort any column, click a row for details, and export your filtered view."
+    },
+    {
+      "id": "analysis-page",
+      "keywords": [
+        "analysis lab",
+        "analyze",
+        "run analysis",
+        "statistics"
+      ],
+      "answer": "The Analysis Lab reads whatever dataset you loaded in the Explorer and computes real summary statistics — disposition breakdown, row/column counts, and min/mean/max for numeric columns — then lets you download that summary as a report."
+    },
+    {
+      "id": "dashboard-page",
+      "keywords": [
+        "dashboard",
+        "mission dashboard",
+        "recent uploads"
+      ],
+      "answer": "The Dashboard is your home base: it shows your most recently loaded dataset, quick links into the Explorer and Analysis Lab, and a shortcut to the Education Notebook if you want background before diving into data."
+    },
+    {
+      "id": "education-page",
+      "keywords": [
+        "education",
+        "glossary",
+        "notebook",
+        "learn",
+        "field notes"
+      ],
+      "answer": "The Education Notebook holds the glossary of terms used across kAsteria (transit photometry, XAI, light curves, and more) plus field notes on interesting facts from the Kepler mission. It's meant as a primer before you dig into raw data."
+    },
+    {
+      "id": "settings-page",
+      "keywords": [
+        "settings",
+        "dark mode",
+        "light mode",
+        "accessibility",
+        "contrast",
+        "text size"
+      ],
+      "answer": "Settings controls appearance (Offwhite vs. Deep Space theme), accessibility (larger text, higher contrast, reduced transparency, keyboard-navigation focus rings), motion (full vs. reduced, for vestibular comfort), and layout density (comfortable vs. compact). Changes apply immediately and everywhere, including here."
+    },
+    {
+      "id": "team",
+      "keywords": [
+        "who made this",
+        "team",
+        "founders",
+        "vishwajith",
+        "aditya",
+        "creators"
+      ],
+      "answer": "kAsteria was built by Vishwajith S. (AI Researcher & UX Lead) and Aditya Mohapatra (System Architect & Backend) — two students who started this in bedroom setups and school libraries, obsessed with turning raw exoplanet data into something a person could actually understand."
+    },
+    {
+      "id": "exoplanet-types",
+      "keywords": [
+        "hot jupiter",
+        "super earth",
+        "mini neptune",
+        "types of exoplanets"
+      ],
+      "answer": "Common exoplanet categories: hot Jupiters (gas giants orbiting very close to their star), super-Earths (rocky, larger than Earth), mini-Neptunes (small ice/gas giants), and terrestrial planets (Earth-sized and rocky). Kepler found huge numbers of super-Earths and mini-Neptunes — planet sizes with no analog in our own solar system."
+    },
+    {
+      "id": "signal-to-noise",
+      "keywords": [
+        "snr",
+        "signal to noise",
+        "signal-to-noise"
+      ],
+      "answer": "Signal-to-noise ratio (SNR) measures how confidently a transit dip stands out above the normal jitter in a star's brightness. Low-SNR signals are exactly where classification gets hard — and where explainability matters most, since a human needs to see why the model trusted a faint signal."
+    },
+    {
+      "id": "data-privacy",
+      "keywords": [
+        "privacy",
+        "where does my data go",
+        "is my csv uploaded",
+        "server"
+      ],
+      "answer": "Nothing you load into the Explorer or Analysis Lab leaves your browser — there's no backend. Your dataset is parsed and stored locally (in your browser's storage) purely so the Dashboard and Analysis Lab can see it too, and it's cleared whenever you use 'Clear workspace'."
+    },
+    {
+      "id": "how-are-you",
+      "keywords": [
+        "how are you",
+        "hello",
+        "hi",
+        "hey polly",
+        "who are you"
+      ],
+      "answer": "I'm doing great, thanks for asking! I'm Polly, your mission guide around kAsteria. Ask me about exoplanets, Kepler, or anything on this site and I'll do my best."
+    },
+    {
+      "id": "exoplanets",
+      "keywords": [
+        "exoplanet",
+        "exoplanets",
+        "planet outside solar system",
+        "what are exoplanets"
+      ],
+      "answer": "Exoplanets are planets that orbit stars outside our Solar System. They can be rocky, icy, gas-rich, hot, cold, giant, or smaller than Earth."
+    },
+    {
+      "id": "solar-system-vs-exoplanets",
+      "keywords": [
+        "solar system vs exoplanets",
+        "our solar system",
+        "how exoplanets differ",
+        "compare exoplanets"
+      ],
+      "answer": "Our Solar System is one planetary system around the Sun. Exoplanets are planets in other systems, and many of them come in sizes and orbits we do not have here, like hot Jupiters and mini-Neptunes."
+    },
+    {
+      "id": "why-kepler-single-patch",
+      "keywords": [
+        "why kepler looked at one patch",
+        "one patch of sky",
+        "kepler field",
+        "why stare at one area"
+      ],
+      "answer": "Kepler stared at one patch of sky so it could watch the same stars continuously for tiny, repeating dips in brightness. That long, uninterrupted view made transit detection much easier."
+    },
+    {
+      "id": "light-years",
+      "keywords": [
+        "light-year",
+        "light years",
+        "ly",
+        "distance in space"
+      ],
+      "answer": "A light-year is a unit of distance, not time. It is the distance light travels in one year, about 9.46 trillion kilometers."
+    },
+    {
+      "id": "parsecs",
+      "keywords": [
+        "parsec",
+        "parsecs"
+      ],
+      "answer": "A parsec is another distance unit used in astronomy. One parsec is about 3.26 light-years."
+    },
+    {
+      "id": "habitable-planets-vs-zone",
+      "keywords": [
+        "habitable planet",
+        "habitable planets vs habitable zone",
+        "habitable zone",
+        "what is habitable"
+      ],
+      "answer": "The habitable zone is the region around a star where liquid water could exist on a planet's surface. A habitable planet is a planet that actually has the right conditions for life as we know it, which is a much bigger claim."
+    },
+    {
+      "id": "why-transits-dont-always-happen",
+      "keywords": [
+        "why transits don't always happen",
+        "transit geometry",
+        "not every planet transits"
+      ],
+      "answer": "Most planets do not transit from our viewpoint because their orbits are not perfectly lined up with Earth. Even if they do transit, the dip can be too small, too rare, or too noisy to notice."
+    },
+    {
+      "id": "why-some-planets-easier-to-detect",
+      "keywords": [
+        "why some planets are easier to detect",
+        "easier to detect",
+        "detecting planets"
+      ],
+      "answer": "Planets are easier to detect when they are larger, orbit smaller stars, transit often, and create stronger signals. Bright, quiet stars also make the signal stand out more clearly."
+    },
+    {
+      "id": "what-makes-earth-special",
+      "keywords": [
+        "what makes earth special",
+        "earth special",
+        "why earth matters"
+      ],
+      "answer": "Earth is the only world we know for sure that supports life. It has liquid water on the surface, a protective atmosphere, and conditions that have stayed stable long enough for life to develop."
+    },
+    {
+      "id": "alien-life",
+      "keywords": [
+        "alien life",
+        "life on other planets",
+        "extraterrestrial life",
+        "is there life out there"
+      ],
+      "answer": "We do not have confirmed evidence of alien life yet. Scientists keep searching because the universe is huge and many planets may have conditions worth checking."
+    },
+    {
+      "id": "nasa-exoplanet-archive",
+      "keywords": [
+        "nasa exoplanet archive",
+        "exoplanet archive",
+        "archive"
+      ],
+      "answer": "The NASA Exoplanet Archive is a public database of exoplanet and stellar data used by researchers, students, and mission teams. It helps people search, compare, and analyze known planets and candidate signals."
+    },
+    {
+      "id": "tess-mission",
+      "keywords": [
+        "tess",
+        "tess mission",
+        "transiting exoplanet survey satellite"
+      ],
+      "answer": "TESS is NASA's Transiting Exoplanet Survey Satellite. It scans wide areas of sky to find planets around bright, nearby stars, which are easier to study after discovery."
+    },
+    {
+      "id": "jwst",
+      "keywords": [
+        "jwst",
+        "james webb",
+        "james webb space telescope"
+      ],
+      "answer": "The James Webb Space Telescope helps astronomers study exoplanets after they are found by looking at their atmospheres, temperatures, and chemistry. It is especially useful for follow-up observations."
+    },
+    {
+      "id": "radial-velocity",
+      "keywords": [
+        "radial velocity",
+        "doppler wobble",
+        "wobble method"
+      ],
+      "answer": "The radial velocity method looks for tiny back-and-forth wobbles in a star caused by an orbiting planet. Those wobbles shift the star's light slightly through the Doppler effect."
+    },
+    {
+      "id": "direct-imaging",
+      "keywords": [
+        "direct imaging",
+        "image exoplanet",
+        "take picture of planet"
+      ],
+      "answer": "Direct imaging tries to detect the planet itself instead of the star's dimming or wobble. It is hard because stars are extremely bright, so astronomers often block the star's light first."
+    },
+    {
+      "id": "gravitational-microlensing",
+      "keywords": [
+        "gravitational microlensing",
+        "microlensing",
+        "lens method"
+      ],
+      "answer": "Gravitational microlensing finds planets when a foreground star's gravity briefly magnifies the light from a background star. If the foreground star has a planet, the light curve can show an extra bump."
+    },
+    {
+      "id": "machine-learning",
+      "keywords": [
+        "machine learning",
+        "ml",
+        "what is ml"
+      ],
+      "answer": "Machine learning is a way for computers to learn patterns from data instead of being told every rule by hand. The model improves by finding relationships between inputs and labels."
+    },
+    {
+      "id": "classification",
+      "keywords": [
+        "classification",
+        "classify data",
+        "what is classification"
+      ],
+      "answer": "Classification is a machine learning task where the model assigns an item to a category, such as planet or false positive."
+    },
+    {
+      "id": "binary-classification",
+      "keywords": [
+        "binary classification",
+        "two classes",
+        "planet or not"
+      ],
+      "answer": "Binary classification is classification with exactly two possible labels. In kAsteria, that could mean planet versus not planet, or confirmed versus false positive."
+    },
+    {
+      "id": "ensemble-learning",
+      "keywords": [
+        "ensemble learning",
+        "ensemble",
+        "combine models"
+      ],
+      "answer": "Ensemble learning combines multiple models so their strengths can offset each other's weaknesses. The final decision is often more robust than relying on one model alone."
+    },
+    {
+      "id": "random-forest",
+      "keywords": [
+        "random forest",
+        "rf"
+      ],
+      "answer": "Random Forest is an ensemble of decision trees. Each tree votes, and the combined vote gives the final prediction."
+    },
+    {
+      "id": "xgboost",
+      "keywords": [
+        "xgboost"
+      ],
+      "answer": "XGBoost is a boosted tree method that builds many small decision trees in sequence, with each one correcting the errors of the previous ones."
+    },
+    {
+      "id": "lightgbm",
+      "keywords": [
+        "lightgbm"
+      ],
+      "answer": "LightGBM is another gradient-boosted tree method designed to train efficiently on large datasets while still capturing complex patterns."
+    },
+    {
+      "id": "feature-engineering",
+      "keywords": [
+        "feature engineering",
+        "features"
+      ],
+      "answer": "Feature engineering means turning raw data into useful inputs for a model. Good features can make a big difference in how well a model learns."
+    },
+    {
+      "id": "training-dataset",
+      "keywords": [
+        "training dataset",
+        "training data"
+      ],
+      "answer": "The training dataset is the data the model learns from. It uses those examples to fit patterns and make future predictions."
+    },
+    {
+      "id": "test-dataset",
+      "keywords": [
+        "test dataset",
+        "test data",
+        "held-out data"
+      ],
+      "answer": "The test dataset is kept separate from training so the model can be checked on new examples it has not already seen."
+    },
+    {
+      "id": "overfitting",
+      "keywords": [
+        "overfitting"
+      ],
+      "answer": "Overfitting happens when a model learns the training data too well, including noise and quirks, so it performs worse on new data."
+    },
+    {
+      "id": "precision",
+      "keywords": [
+        "precision",
+        "positive predictive value"
+      ],
+      "answer": "Precision tells you how many predicted positives are actually correct. High precision means the model makes fewer false alarms."
+    },
+    {
+      "id": "recall",
+      "keywords": [
+        "recall",
+        "sensitivity"
+      ],
+      "answer": "Recall tells you how many real positives the model found. High recall means the model misses fewer true cases."
+    },
+    {
+      "id": "confusion-matrix",
+      "keywords": [
+        "confusion matrix"
+      ],
+      "answer": "A confusion matrix is a table that shows correct predictions and mistakes by class. It makes it easy to see false positives, false negatives, and overall error patterns."
+    },
+    {
+      "id": "roc-curve",
+      "keywords": [
+        "roc curve",
+        "optional",
+        "auc"
+      ],
+      "answer": "A ROC curve shows the tradeoff between true positive rate and false positive rate at different thresholds. It is useful for comparing classifiers, especially when classes are imbalanced."
+    },
+    {
+      "id": "probability-vs-confidence",
+      "keywords": [
+        "probability vs confidence",
+        "confidence score",
+        "probability"
+      ],
+      "answer": "Probability is the model's estimated chance of a class. Confidence is how strongly the system trusts that estimate, which can also depend on calibration and data quality."
+    },
+    {
+      "id": "why-ai-makes-mistakes",
+      "keywords": [
+        "why ai makes mistakes",
+        "ai mistakes",
+        "model errors"
+      ],
+      "answer": "AI makes mistakes when the data is noisy, incomplete, biased, or different from what it saw during training. Edge cases and confusing labels can also trip it up."
+    },
+    {
+      "id": "missing-values",
+      "keywords": [
+        "missing values",
+        "nulls",
+        "blank cells"
+      ],
+      "answer": "Missing values are empty or unknown entries in a dataset. They matter because many models cannot use them directly without cleaning or imputation."
+    },
+    {
+      "id": "duplicate-rows",
+      "keywords": [
+        "duplicate rows",
+        "duplicates"
+      ],
+      "answer": "Duplicate rows are repeated records that can distort statistics and mislead a model. Cleaning them helps keep analysis fair and accurate."
+    },
+    {
+      "id": "outliers",
+      "keywords": [
+        "outliers"
+      ],
+      "answer": "Outliers are values that sit far away from the rest of the data. They can reveal rare events, but they can also come from errors or bad measurements."
+    },
+    {
+      "id": "dataset-quality",
+      "keywords": [
+        "dataset quality",
+        "data quality",
+        "good dataset"
+      ],
+      "answer": "Dataset quality depends on completeness, consistency, accuracy, and whether the data matches the problem you are trying to solve."
+    },
+    {
+      "id": "feature-importance",
+      "keywords": [
+        "feature importance",
+        "important features"
+      ],
+      "answer": "Feature importance shows which inputs influenced the model most. It helps people see what the model was paying attention to."
+    },
+    {
+      "id": "normalization",
+      "keywords": [
+        "normalization"
+      ],
+      "answer": "Normalization rescales values into a common range, often so large numbers do not dominate smaller ones."
+    },
+    {
+      "id": "scaling",
+      "keywords": [
+        "scaling"
+      ],
+      "answer": "Scaling adjusts numeric features so they are on comparable ranges. It often helps models learn more reliably."
+    },
+    {
+      "id": "csv-format",
+      "keywords": [
+        "csv format",
+        "what is csv",
+        "comma separated values"
+      ],
+      "answer": "CSV stands for comma-separated values. It is a simple text format where each line is a row and commas separate the columns."
+    },
+    {
+      "id": "why-cleaning-matters",
+      "keywords": [
+        "why cleaning matters",
+        "data cleaning",
+        "clean dataset"
+      ],
+      "answer": "Cleaning matters because messy data can hide patterns, create fake patterns, and reduce trust in the results."
+    },
+    {
+      "id": "dataset-health-score",
+      "keywords": [
+        "dataset health score",
+        "health score"
+      ],
+      "answer": "A dataset health score is a quick summary of data quality. It can combine things like missing values, duplicates, outliers, and column completeness into one easy-to-read signal."
+    },
+    {
+      "id": "results-page",
+      "keywords": [
+        "results page",
+        "analysis results",
+        "prediction results"
+      ],
+      "answer": "The Results page shows the final outcomes of an analysis, including predictions, summaries, and the key signals behind each result."
+    },
+    {
+      "id": "mission-report",
+      "keywords": [
+        "mission report",
+        "report"
+      ],
+      "answer": "The Mission Report turns the analysis into a readable summary you can review or share."
+    },
+    {
+      "id": "ai-processing-page",
+      "keywords": [
+        "ai processing page",
+        "processing page",
+        "ai processing"
+      ],
+      "answer": "The AI Processing page can show the steps between raw data and final prediction, so the workflow feels less like a black box."
+    },
+    {
+      "id": "data-insights",
+      "keywords": [
+        "data insights",
+        "insights"
+      ],
+      "answer": "Data Insights highlights patterns, trends, and quality signals in the dataset so you can understand it faster."
+    },
+    {
+      "id": "analysis-history",
+      "keywords": [
+        "analysis history",
+        "history"
+      ],
+      "answer": "Analysis History keeps track of previous runs so you can compare results over time."
+    },
+    {
+      "id": "observation-priority-score",
+      "keywords": [
+        "observation priority score",
+        "priority score"
+      ],
+      "answer": "The Observation Priority Score can rank which targets deserve attention first, based on how interesting or promising they look."
+    },
+    {
+      "id": "confidence-meter",
+      "keywords": [
+        "confidence meter",
+        "meter"
+      ],
+      "answer": "A Confidence Meter shows how sure the model is about a prediction at a glance."
+    },
+    {
+      "id": "reliability-indicator",
+      "keywords": [
+        "reliability indicator",
+        "reliability"
+      ],
+      "answer": "A Reliability Indicator can warn when the signal, data quality, or prediction is less trustworthy."
+    },
+    {
+      "id": "feature-importance-chart",
+      "keywords": [
+        "feature importance chart",
+        "importance chart"
+      ],
+      "answer": "A Feature Importance chart visualizes which columns had the biggest impact on a prediction."
+    },
+    {
+      "id": "shap-visualization",
+      "keywords": [
+        "shap visualization",
+        "shap",
+        "explanation plot"
+      ],
+      "answer": "A SHAP visualization explains how each feature pushed the prediction up or down for a specific example."
+    },
+    {
+      "id": "mission-timeline",
+      "keywords": [
+        "mission timeline",
+        "timeline"
+      ],
+      "answer": "A Mission Timeline can show the sequence from data upload to analysis, explanation, and final output."
+    },
+    {
+      "id": "mini-game",
+      "keywords": [
+        "mini game",
+        "game"
+      ],
+      "answer": "A Mini Game can make the experience more playful while still teaching astronomy or data concepts."
+    },
+    {
+      "id": "sample-dataset",
+      "keywords": [
+        "sample dataset",
+        "demo dataset"
+      ],
+      "answer": "A Sample Dataset helps users explore the app without needing to upload their own file first."
+    },
+    {
+      "id": "theme-toggle",
+      "keywords": [
+        "theme toggle",
+        "dark mode",
+        "light mode"
+      ],
+      "answer": "A Theme Toggle lets users switch the interface style for comfort and preference."
+    },
+    {
+      "id": "accessibility",
+      "keywords": [
+        "accessibility",
+        "accessible",
+        "screen reader",
+        "keyboard"
+      ],
+      "answer": "Accessibility features make the app easier to use for more people, including keyboard support, higher contrast, and readable text."
+    },
+    {
+      "id": "how-does-backend-work",
+      "keywords": [
+        "how does the backend work",
+        "backend",
+        "server"
+      ],
+      "answer": "For loaded CSVs, there is no server-side backend in this knowledge base: parsing, analysis, and storage happen in the browser."
+    },
+    {
+      "id": "why-hugging-face",
+      "keywords": [
+        "why hugging face",
+        "hugging face"
+      ],
+      "answer": "Hugging Face is a popular ecosystem for sharing and using machine learning models, especially when you want a strong community and easy model access."
+    },
+    {
+      "id": "why-fastapi",
+      "keywords": [
+        "why fastapi",
+        "fastapi"
+      ],
+      "answer": "FastAPI is a Python framework often chosen for building fast, clear APIs with automatic docs and good developer ergonomics."
+    },
+    {
+      "id": "is-my-data-stored",
+      "keywords": [
+        "is my data stored",
+        "stored",
+        "saved locally"
+      ],
+      "answer": "The current knowledge base says loaded data stays local in your browser storage so the Dashboard and Analysis Lab can use it too."
+    },
+    {
+      "id": "is-anything-uploaded",
+      "keywords": [
+        "is anything uploaded",
+        "uploaded",
+        "sent to server"
+      ],
+      "answer": "Nothing loaded into the Explorer or Analysis Lab leaves your browser, according to the current knowledge base."
+    },
+    {
+      "id": "how-long-analysis-takes",
+      "keywords": [
+        "how long does analysis take",
+        "analysis time",
+        "slow analysis"
+      ],
+      "answer": "Analysis should be quick for normal CSVs because it is doing local summary calculations rather than a long remote job."
+    },
+    {
+      "id": "what-happens-after-upload",
+      "keywords": [
+        "what happens after upload",
+        "after upload",
+        "upload"
+      ],
+      "answer": "After upload, the dataset can be parsed, viewed, filtered, and analyzed from the app pages that use the same local workspace."
+    },
+    {
+      "id": "can-i-analyze-multiple-files",
+      "keywords": [
+        "multiple files",
+        "analyze multiple files",
+        "can i upload more than one"
+      ],
+      "answer": "If multiple-file support is enabled in the app, you can compare datasets in the same workspace; otherwise you should load one dataset at a time."
+    },
+    {
+      "id": "supported-csv-format",
+      "keywords": [
+        "supported csv format",
+        "csv requirements",
+        "file format"
+      ],
+      "answer": "A supported CSV should be a plain comma-separated table with a header row and one record per line."
+    },
+    {
+      "id": "file-size-limits",
+      "keywords": [
+        "file size limits",
+        "size limit",
+        "upload limit"
+      ],
+      "answer": "File size limits, if present, are usually enforced by the upload interface. The exact limit should match the app's uploader settings."
+    },
+    {
+      "id": "why-exoplanets-important",
+      "keywords": [
+        "why are exoplanets important",
+        "why exoplanets matter"
+      ],
+      "answer": "Exoplanets matter because they help us test how planetary systems form, how common planets are, and whether life-friendly worlds exist elsewhere."
+    },
+    {
+      "id": "why-search-earth-like-planets",
+      "keywords": [
+        "why search for earth-like planets",
+        "earth-like planets"
+      ],
+      "answer": "Scientists search for Earth-like planets because Earth is the only known planet with life, and those planets are the best clues for finding potentially habitable environments."
+    },
+    {
+      "id": "why-ai-helps-astronomers",
+      "keywords": [
+        "why does ai help astronomers",
+        "ai helps astronomers"
+      ],
+      "answer": "AI helps astronomers because modern surveys produce huge datasets that are too large to inspect manually one star at a time."
+    },
+    {
+      "id": "what-is-xai",
+      "keywords": [
+        "what is explainable ai",
+        "xai",
+        "explainable ai"
+      ],
+      "answer": "Explainable AI means the system gives reasons or evidence for its predictions instead of only returning a label."
+    },
+    {
+      "id": "why-trust-ai",
+      "keywords": [
+        "why trust ai",
+        "trust ai"
+      ],
+      "answer": "You should trust AI more when it is tested carefully, explained clearly, and checked against real examples and human judgment."
+    },
+    {
+      "id": "why-astronomy-is-difficult",
+      "keywords": [
+        "why is astronomy difficult",
+        "astronomy difficult"
+      ],
+      "answer": "Astronomy is difficult because the objects are very far away, the signals are often tiny, and observations are limited by noise, weather, and telescope time."
+    },
+    {
+      "id": "what-can-students-learn",
+      "keywords": [
+        "what can students learn here",
+        "students learn",
+        "learn here"
+      ],
+      "answer": "Students can learn how exoplanets are discovered, how datasets are cleaned and analyzed, and how AI can support scientific discovery."
+    },
+    {
+      "id": "beginner-roadmap",
+      "keywords": [
+        "beginner roadmap",
+        "roadmap",
+        "how to start"
+      ],
+      "answer": "A good beginner path is: learn the basic astronomy terms, explore the dataset, compare a few rows, then read the AI explanation features and mission reports."
+    },
+    {
+      "id": "space-fact",
+      "keywords": [
+        "tell me a space fact",
+        "space fact",
+        "did you know"
+      ],
+      "answer": "Space fact: the first confirmed exoplanet around a Sun-like star was discovered in 1995."
+    },
+    {
+      "id": "surprise-me",
+      "keywords": [
+        "surprise me"
+      ],
+      "answer": "Surprise: many exoplanets orbit so close to their stars that a year can last only a few days."
+    },
+    {
+      "id": "joke",
+      "keywords": [
+        "tell me a joke",
+        "joke"
+      ],
+      "answer": "Why did the exoplanet break up with the star? It needed more space."
+    },
+    {
+      "id": "quote-of-the-day",
+      "keywords": [
+        "quote of the day",
+        "quote"
+      ],
+      "answer": "Quote of the day: 'Somewhere, something incredible is waiting to be known.' — Carl Sagan"
+    },
+    {
+      "id": "mission-tip",
+      "keywords": [
+        "mission tip",
+        "tip"
+      ],
+      "answer": "Mission tip: check the light curve shape first. A clean repeating dip usually tells you more than a single number does."
+    },
+    {
+      "id": "did-you-know",
+      "keywords": [
+        "did you know"
+      ],
+      "answer": "Did you know? Kepler found thousands of exoplanet candidates by watching tiny changes in starlight."
+    },
+    {
+      "id": "planet-of-the-day",
+      "keywords": [
+        "planet of the day"
+      ],
+      "answer": "Planet of the day: Kepler-186f, one of the first Earth-size planets found in a star's habitable zone."
+    },
+    {
+      "id": "astronomer-of-the-day",
+      "keywords": [
+        "astronomer of the day"
+      ],
+      "answer": "Astronomer of the day: Henrietta Swan Leavitt, whose work on variable stars helped shape modern distance measurements."
+    },
+    {
+      "id": "famous-discoveries",
+      "keywords": [
+        "famous discoveries",
+        "discoveries"
+      ],
+      "answer": "Famous discoveries include the first confirmed exoplanet around a Sun-like star, the Kepler planet haul, and the identification of many super-Earths and mini-Neptunes."
+    },
+    {
+      "id": "nasa-missions-timeline",
+      "keywords": [
+        "nasa missions timeline",
+        "missions timeline",
+        "mission history"
+      ],
+      "answer": "A NASA missions timeline can show how exoplanet discovery progressed from early searches to Kepler, TESS, and follow-up studies with JWST."
+    },
+    {
+      "id": "thanks",
+      "keywords": [
+        "thanks",
+        "thank you"
+      ],
+      "answer": "You're welcome!"
+    },
+    {
+      "id": "bye",
+      "keywords": [
+        "bye",
+        "goodbye",
+        "see you"
+      ],
+      "answer": "Bye! Come back anytime if you want to explore more space data."
+    },
+    {
+      "id": "good-morning",
+      "keywords": [
+        "good morning"
+      ],
+      "answer": "Good morning! Ready for a little astronomy?"
+    },
+    {
+      "id": "good-night",
+      "keywords": [
+        "good night"
+      ],
+      "answer": "Good night! Rest well, and see you next mission."
+    },
+    {
+      "id": "who-are-you",
+      "keywords": [
+        "who are you",
+        "who are you?"
+      ],
+      "answer": "I'm Polly, your mission guide for kAsteria."
+    },
+    {
+      "id": "what-can-you-do",
+      "keywords": [
+        "what can you do",
+        "what do you do"
+      ],
+      "answer": "I can explain exoplanets, help with the dataset, describe the analysis tools, and guide you through the app pages."
+    },
+    {
+      "id": "help",
+      "keywords": [
+        "help"
+      ],
+      "answer": "I can help with exoplanets, Kepler, AI/ML terms, dataset cleaning, or how to use the app."
+    },
+    {
+      "id": "i-dont-understand",
+      "keywords": [
+        "i don't understand",
+        "i do not understand"
+      ],
+      "answer": "No problem — tell me which part is confusing, and I can explain it more simply."
+    },
+    {
+      "id": "explain-simpler",
+      "keywords": [
+        "explain simpler",
+        "simpler",
+        "easy version"
+      ],
+      "answer": "Sure — I can give a simpler explanation."
+    },
+    {
+      "id": "explain-technically",
+      "keywords": [
+        "explain technically",
+        "technical explanation"
+      ],
+      "answer": "Sure — I can explain it in more technical detail."
+    },
+    {
+      "id": "example",
+      "keywords": [
+        "can you give an example",
+        "give an example",
+        "example"
+      ],
+      "answer": "Absolutely — I can give a concrete example."
+    },
+    {
+      "id": "tell-me-more",
+      "keywords": [
+        "tell me more"
+      ],
+      "answer": "Sure — I can go deeper."
+    }
+  ]
+}

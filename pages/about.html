@@ -1,0 +1,575 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>About Us | kAsteria Research Initiative</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;600;700;800&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;family=Bricolage+Grotesque:wght@400;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@100..900&amp;family=Source+Serif+4:wght@100..900&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/polly.css">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#00174a",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdad3",
+                        "surface-container": "#f0eee9",
+                        "surface-bright": "#fbf9f4",
+                        "on-primary-container": "#85838a",
+                        "on-surface": "#1b1c19",
+                        "primary": "#000000",
+                        "secondary": "#465c9a",
+                        "surface-container-high": "#eae8e3",
+                        "tertiary-fixed-dim": "#ffb4a5",
+                        "tertiary": "#000000",
+                        "on-surface-variant": "#47464b",
+                        "inverse-surface": "#30312e",
+                        "secondary-fixed-dim": "#b3c5ff",
+                        "secondary-fixed": "#dbe1ff",
+                        "primary-fixed-dim": "#c8c5cd",
+                        "on-tertiary-fixed": "#3e0400",
+                        "on-error": "#ffffff",
+                        "surface": "#fbf9f4",
+                        "on-primary-fixed-variant": "#47464c",
+                        "on-primary-fixed": "#1b1b20",
+                        "background": "#fbf9f4",
+                        "inverse-primary": "#c8c5cd",
+                        "tertiary-container": "#3e0400",
+                        "outline-variant": "#c8c5cb",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#f2f1ec",
+                        "surface-variant": "#e4e2dd",
+                        "on-background": "#1b1c19",
+                        "secondary-container": "#a4b9fe",
+                        "surface-tint": "#5f5d64",
+                        "surface-dim": "#dbdad5",
+                        "surface-container-lowest": "#ffffff",
+                        "outline": "#78767b",
+                        "surface-container-low": "#f5f3ee",
+                        "primary-container": "#1b1b20",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#e4e1e9",
+                        "surface-container-highest": "#e4e2dd",
+                        "on-secondary-fixed-variant": "#2d4480",
+                        "on-tertiary-fixed-variant": "#8e1300",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-container": "#ea4d31",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-container": "#324885"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "8px",
+                        "margin-mobile": "24px",
+                        "gutter": "32px",
+                        "container-max": "1280px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Jost"],
+                        "display-lg-mobile": ["Jost"],
+                        "display-lg": ["Jost"],
+                        "annotation": ["Bricolage Grotesque"],
+                        "body-md": ["\"Source Serif 4\""],
+                        "body-lg": ["\"Source Serif 4\""],
+                        "headline-md": ["Jost"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "display-lg-mobile": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "display-lg": ["84px", {"lineHeight": "90px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "annotation": ["16px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                        "body-md": ["17px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-lg": ["20px", {"lineHeight": "32px", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .notebook-texture {
+            background-color: #fbf9f4;
+            background-image: 
+                radial-gradient(#00000010 1px, transparent 0),
+                linear-gradient(to right, #00000005 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .scribble-underline {
+            position: relative;
+        }
+        .scribble-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='10' viewBox='0 0 100 10' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 5C10 3 20 7 30 5C40 3 50 7 60 5C70 3 80 7 90 5C95 4 99 5 99 5' stroke='%23ea4d31' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .sticky-note {
+            transform: rotate(-1.5deg);
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.05);
+        }
+        .blueprint-overlay {
+            mix-blend-mode: color-dodge;
+            pointer-events: none;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container" data-asset-base="../">
+<div id="app-sidebar-root"></div>
+<style>@media (min-width: 901px) { main, footer { margin-left: 128px; } }</style>
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop py-unit max-w-container-max mx-auto bg-transparent transition-all duration-500" id="main-header">
+<div class="flex items-center gap-2 font-headline-md text-headline-md font-bold text-primary"><img src="../assets/img/logo.png" alt="kAsteria Logo" class="h-8 w-auto"><span class="">kAsteria</span></div>
+<nav class="hidden md:flex items-center gap-gutter">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="dashboard.html">Dashboard</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="explorer.html">Explorer</a>
+<a class="font-label-caps text-label-caps text-primary border-b border-primary pb-1" href="about.html">About</a>
+</nav>
+<a class="font-label-caps text-label-caps border border-primary px-4 py-2 hover:bg-primary hover:text-on-primary transition-all duration-200 scale-95 hover:scale-100 inline-block" href="../index.html">
+            Challenge 2026
+        </a>
+</header>
+<main>
+<!-- Section 1: HERO -->
+<section class="relative h-screen flex flex-col items-center justify-center overflow-hidden bg-black text-white px-margin-mobile md:px-margin-desktop">
+<!-- STITCH_SHADER_START:ANIMATION_26 class="absolute inset-0 w-full h-full opacity-60" -->
+<div class="absolute inset-0 w-full h-full opacity-60" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_26" style="display:block;width:100%;height:100%" width="1280" height="1024"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_26');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+varying vec2 v_texCoord;
+
+float hash(vec2 p) {
+    p = fract(p * vec2(123.34, 456.21));
+    p += dot(p, p + 45.32);
+    return fract(p.x * p.y);
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 p = (uv - 0.5) * (u_resolution.x / u_resolution.y);
+    
+    // Calm Deep Space
+    vec3 color = vec3(0.01, 0.012, 0.018);
+    
+    // Slow drifting stars
+    for(float i = 0.0; i < 40.0; i++) {
+        vec2 pos = vec2(hash(vec2(i, 1.0)), hash(vec2(i, 2.0)));
+        pos.x = fract(pos.x + u_time * 0.002);
+        float star = 0.0006 / length(p - (pos - 0.5) * 2.0);
+        float twinkle = 0.5 + 0.5 * sin(u_time * 1.5 + hash(vec2(i)) * 10.0);
+        color += vec3(0.9, 0.95, 1.0) * star * twinkle;
+    }
+
+    // Faint Constellation Grid
+    vec2 grid = fract(p * 4.0 - 0.5) - 0.5;
+    float line = smoothstep(0.02, 0.0, length(grid)) * 0.03;
+    color += vec3(0.4, 0.6, 1.0) * line;
+
+    // Subtle atmospheric glow
+    float glow = 0.05 / (length(p) + 0.5);
+    color += vec3(0.02, 0.04, 0.1) * glow;
+
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_26 -->
+<div class="absolute inset-0 z-10 blueprint-overlay flex items-center justify-center">
+<!-- STITCH_THREEJS_START:ANIMATION_27 class="w-full h-full max-w-4xl opacity-80" -->
+<div class="w-full h-full max-w-4xl opacity-80" style="display:block;">
+<script src="https://ajax.googleapis.com/ajax/libs/threejs/r125/three.min.js"></script>
+<div id="threejs-container-ANIMATION_27" style="width:100%;height:100%"></div>
+<script>
+(function() {
+  const container = document.getElementById('threejs-container-ANIMATION_27');
+  const devicePixelRatio = window.devicePixelRatio || 1;
+  (function() {
+  const container = document.getElementById('threejs-container-ANIMATION_27');
+  const width = container.clientWidth || window.innerWidth;
+  const height = container.clientHeight || window.innerHeight;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75, width / height, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setSize(width, height);
+  container.appendChild(renderer.domElement);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  // Saturn Blueprint Sketch
+  // Saturn Sphere
+  const saturnGeo = new THREE.SphereGeometry(2, 32, 32);
+  const saturnMat = new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.15 });
+  const saturn = new THREE.Mesh(saturnGeo, saturnMat);
+  group.add(saturn);
+
+  // Rings
+  const ringInner = 2.5;
+  const ringOuter = 4.5;
+  const ringGeo = new THREE.RingGeometry(ringInner, ringOuter, 64);
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.1, wireframe: true });
+  const ring = new THREE.Mesh(ringGeo, ringMat);
+  ring.rotation.x = Math.PI / 2.5;
+  group.add(ring);
+
+  // Subtle orbital paths
+  for (let i = 0; i < 3; i++) {
+    const radius = 5 + i * 1.5;
+    const geometry = new THREE.TorusGeometry(radius, 0.01, 16, 100);
+    const material = new THREE.MeshBasicMaterial({ color: 0xdae2ff, transparent: true, opacity: 0.05 });
+    const orbit = new THREE.Mesh(geometry, material);
+    orbit.rotation.x = Math.PI / 2;
+    group.add(orbit);
+  }
+
+  camera.position.z = 10;
+  camera.position.y = 2;
+  camera.lookAt(0, 0, 0);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    group.rotation.y += 0.001;
+    renderer.render(scene, camera);
+  }
+
+  window.addEventListener('resize', () => {
+    const w = container.clientWidth || window.innerWidth;
+    const h = container.clientHeight || window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  });
+
+  animate();
+})();
+})();
+</script>
+</div>
+<!-- STITCH_THREEJS_END:ANIMATION_27 -->
+</div>
+<div class="relative z-20 text-center max-w-3xl">
+<span class="font-label-caps text-label-caps text-on-primary-container mb-4 block tracking-widest">ESTABLISHED 2026</span>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-6 leading-none">Built by <span class="scribble-underline">Curiosity</span>.</h1>
+<p class="font-body-lg text-body-lg text-primary-fixed opacity-90 mb-12">
+                    kAsteria began with a simple question: "What if Artificial Intelligence could explain its discoveries instead of simply making them?"
+                </p>
+<div class="font-annotation text-annotation italic text-on-tertiary-container animate-pulse">
+<span class="material-symbols-outlined align-middle mr-2">edit</span>
+                    'Every great discovery starts with curiosity.'
+                </div>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+<span class="font-label-caps text-[10px] uppercase">Scroll to delve</span>
+<div class="w-[1px] h-12 bg-white/30 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full bg-white animate-[slide_2s_infinite]"></div>
+</div>
+</div>
+</section>
+<!-- Transition Spacer -->
+<div class="h-32 bg-gradient-to-b from-black to-background"></div>
+<!-- Section 2: OUR STORY -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter relative">
+<div class="md:col-span-2 hidden md:block">
+<div class="sticky top-32">
+<p class="font-annotation text-annotation text-on-surface-variant transform -rotate-90 origin-left translate-y-12">CHRONICLE 00.1</p>
+</div>
+</div>
+<div class="md:col-span-7">
+<h2 class="font-headline-md text-headline-md mb-8">Just Two 17-Year-Old Students.</h2>
+<div class="space-y-6 font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+<p class="">
+                        We didn't start in a laboratory or a tech hub. kAsteria was born in bedroom setups and high school libraries between lectures. Vishwajith and Aditya shared a singular obsession: the vast, untapped data of our galaxy.
+                    </p>
+<p class="">
+                        While others saw spreadsheets of exoplanet coordinates as static numbers, we saw stories of distant worlds waiting to be translated. We spent months diving deep into astrophysical datasets, refining machine learning models until they didn't just predict, they communicated.
+                    </p>
+<p class="">
+                        This isn't just an app; it's a piece of craftsmanship. Every line of code, every UI element, and every research paper referenced was chosen to bridge the gap between high-level science and human intuition.
+                    </p>
+</div>
+</div>
+<div class="md:col-span-3 flex flex-col justify-center items-center">
+<div class="sticky-note bg-[#FFF9C4] p-8 w-full max-w-[280px] animate-float" style="transform: translate(12.3281px, 1.35996px) rotate(-1.5deg);">
+<div class="font-annotation text-annotation text-primary leading-tight">
+                        'Proof that age doesn't define innovation. Only the depth of your research does.'
+                    </div>
+<div class="mt-4 flex justify-end">
+<span class="material-symbols-outlined text-on-tertiary-container">push_pin</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: MEET THE TEAM -->
+<section class="py-24 bg-surface-container-low px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+<h2 class="font-headline-md text-headline-md">The Minds Behind the Machine</h2>
+<div class="h-[1px] flex-grow bg-outline-variant mx-gutter mb-4 hidden md:block"></div>
+<span class="font-label-caps text-label-caps opacity-50">FOUNDING TEAM</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Profile Card 1 -->
+<div class="group border-t-2 border-primary pt-8 flex flex-col md:flex-row gap-gutter">
+<div class="w-full md:w-48 aspect-square shrink-0 overflow-hidden bg-surface-variant">
+<div class="w-full h-full flex items-center justify-center bg-surface-container-high text-6xl font-headline-md text-primary/30 grayscale group-hover:grayscale-0 transition-all duration-500">Viz</div>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-[24px] mb-2">Vishwajith S.</h3>
+<p class="font-label-caps text-[10px] text-secondary mb-4 uppercase tracking-tighter">AI Researcher &amp; UX Lead</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                                17-year-old AI researcher and SSRN published author. Focused on the intersection of mathematical elegance and intuitive interface design. 
+                            </p>
+<div class="mt-auto font-annotation text-annotation text-on-tertiary-container italic border-l-2 border-on-tertiary-container pl-4 py-1">
+                                'Beautiful interfaces make complex ideas easier to understand.'
+                            </div>
+</div>
+</div>
+<!-- Profile Card 2 -->
+<div class="group border-t-2 border-primary pt-8 flex flex-col md:flex-row gap-gutter">
+<div class="w-full md:w-48 aspect-square shrink-0 overflow-hidden bg-surface-variant">
+<div class="w-full h-full flex items-center justify-center bg-surface-container-high text-6xl font-headline-md text-primary/30 grayscale group-hover:grayscale-0 transition-all duration-500">Adi</div>
+</div>
+<div class="flex flex-col">
+<h3 class="font-headline-md text-[24px] mb-2">Aditya Mohapatra</h3>
+<p class="font-label-caps text-[10px] text-secondary mb-4 uppercase tracking-tighter">System Architect &amp; Backend</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                                17-year-old student specializing in AI/ML and cybersecurity. Architect of the robust backend foundations that power kAsteria's real-time analysis.
+                            </p>
+<div class="mt-auto font-annotation text-annotation text-on-tertiary-container italic border-l-2 border-on-tertiary-container pl-4 py-1">
+                                'Great software begins with strong foundations.'
+                            </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: BUILDING KASTERIA -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+<div class="grid grid-cols-1 lg:grid-cols-2 items-center gap-16 md:gap-32">
+<div>
+<h2 class="font-display-lg-mobile text-display-lg-mobile mb-8">Building kAsteria</h2>
+<div class="space-y-8">
+<div class="flex gap-4">
+<div class="font-headline-md text-primary opacity-20">I.</div>
+<div>
+<h4 class="font-label-caps text-label-caps mb-2">TRANSPARENCY</h4>
+<p class="font-body-md text-on-surface-variant">We believe AI shouldn't be a black box. Our models are built to show their work, citing specific spectral data and gravitational metrics.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="font-headline-md text-primary opacity-20">II.</div>
+<div>
+<h4 class="font-label-caps text-label-caps mb-2">ACCESSIBILITY</h4>
+<p class="font-body-md text-on-surface-variant">Complex orbital mechanics shouldn't be reserved for Ph.Ds. kAsteria translates data into visual narratives that anyone can explore.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="font-headline-md text-primary opacity-20">III.</div>
+<div>
+<h4 class="font-label-caps text-label-caps mb-2">EDUCATION</h4>
+<p class="font-body-md text-on-surface-variant">Built by students, for the next generation of researchers. We prioritize clarity and learning over mere output.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative aspect-square">
+<div class="absolute inset-0 border border-outline-variant border-dashed rounded-full animate-[spin_20s_linear_infinite]"></div>
+<div class="absolute inset-[15%] border border-outline-variant border-dashed rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+<div class="absolute inset-[30%] border border-outline-variant border-dashed rounded-full animate-[spin_10s_linear_infinite]"></div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-surface p-12 border border-primary shadow-2xl relative z-10 max-w-xs rotate-2">
+
+<div class="mt-4 font-annotation text-[12px] text-center opacity-40">To find one must start searching</div>
+</div>
+</div>
+<!-- Decorative Annotations -->
+<div class="absolute top-0 right-0 font-annotation text-annotation text-on-tertiary-container translate-x-4">
+                        [FIG. A: GRAVITY WELL]
+                    </div>
+<div class="absolute bottom-10 left-0 font-annotation text-annotation text-secondary -translate-x-8">
+                        [DATA-DRIVEN DESIGN]
+                    </div>
+</div>
+</div>
+</section>
+<!-- Section 5: COMPETITION -->
+<section class="py-24 border-y border-outline-variant notebook-texture">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+<div class="inline-block border-2 border-primary p-1 mb-8">
+<div class="border border-primary px-8 py-4 bg-white uppercase font-label-caps text-label-caps tracking-[0.2em]">
+                        Official Entry 2026
+                    </div>
+</div>
+<h2 class="font-headline-md text-headline-md mb-4">Built for the India High School Exoplanet Data Challenge</h2>
+<p class="font-body-md text-on-surface-variant max-w-2xl mx-auto italic">
+                    A national platform recognizing excellence in computational astrophysics and data science at the high school level.
+                </p>
+</div>
+</section>
+<!-- Section 6: SPECIAL THANKS -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center">
+<span class="font-label-caps text-label-caps text-secondary mb-6 block">ACKNOWLEDGMENT</span>
+<p class="font-body-lg text-body-lg mb-4">With deep gratitude to our mentor</p>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Mr. Deepak Hardikar</h3>
+<p class="font-annotation text-annotation text-on-surface-variant">For the guidance, technical rigor, and belief in our vision.</p>
+</section>
+<!-- Final Quote -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop bg-primary text-on-primary">
+<div class="max-w-4xl mx-auto text-center">
+<blockquote class="font-body-lg text-[28px] md:text-[40px] leading-tight mb-12 italic">
+                    "The universe has always been full of answers. We simply wanted to make them easier to understand."
+                </blockquote>
+<div class="font-label-caps text-label-caps tracking-widest text-on-primary-container">
+                    — TEAM KASTERIA
+                </div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-margin-desktop py-gutter bg-surface-container-lowest border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-unit">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 font-label-caps text-label-caps font-bold text-primary"><img src="../assets/img/logo.png" alt="kAsteria Logo" class="h-6 w-auto"><span class="">kAsteria</span></div>
+<div class="h-4 w-[1px] bg-outline-variant hidden md:block"></div>
+<p class="font-annotation text-[12px] text-on-surface-variant">© 2026 kAsteria Initiative. Built for the India High School Exoplanet Data Challenge.</p>
+</div>
+<div class="flex gap-gutter">
+<a class="font-annotation text-annotation text-on-surface-variant hover:text-primary transition-all opacity-80 hover:opacity-100" href="education.html">Documentation</a>
+<a class="font-annotation text-annotation text-on-surface-variant hover:text-primary transition-all opacity-80 hover:opacity-100" href="settings.html">Preferences</a>
+<a class="font-annotation text-annotation text-on-surface-variant hover:text-primary transition-all opacity-80 hover:opacity-100" href="dashboard.html">Dashboard</a>
+</div>
+</footer>
+<script>
+        // Header Scroll Effect
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('bg-surface/80', 'backdrop-blur-md', 'shadow-sm');
+                header.classList.remove('bg-transparent', 'text-white');
+            } else {
+                header.classList.remove('bg-surface/80', 'backdrop-blur-md', 'shadow-sm');
+                header.classList.add('bg-transparent');
+            }
+        });
+
+        // Parallax and Micro-interactions
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            document.querySelectorAll('.animate-float').forEach(el => {
+                const speed = 20;
+                el.style.transform = `translate(${x * speed}px, ${y * speed}px) rotate(-1.5deg)`;
+            });
+        });
+    </script>
+
+<script type="module">
+  import { mountShell } from '../assets/js/shell.js';
+  mountShell('about');
+</script>
+<script type="module">
+  import { mountPolly } from '../assets/js/polly.js';
+  mountPolly();
+</script>
+
+</body></html>

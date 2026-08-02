@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analysis Lab | kAsteria</title>
+<meta name="description" content="Real summary statistics computed client-side from your uploaded Kepler dataset.">
+<link rel="icon" href="../assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+<link rel="stylesheet" href="../assets/css/polly.css">
+</head>
+<body data-asset-base="../">
+<div class="app-shell">
+  <div id="app-sidebar-root"></div>
+  <main class="app-main">
+
+    <section class="page-hero">
+      <canvas class="hero-orb" data-planet3d="wireframe" data-accent="a4b9fe"></canvas>
+      <h1>Analysis Terminal</h1>
+      <p>Real summary statistics, computed in your browser from whatever dataset is currently loaded — no simulated output.</p>
+      <div class="hero-rule"><span></span></div>
+    </section>
+
+    <div id="analysis-empty" class="card empty-state" style="padding:2rem; border-radius:18px; text-align:center;">
+  <p style="margin-bottom:1rem;">Open the analysis notebook in Google Colab:</p>
+
+  <a href="https://colab.research.google.com/github/Nightmare-De9/kAsteria/blob/main/notebooks/kAsteria_Colab.ipynb" target="_parent">
+    <img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/>
+  </a>
+
+  <div style="margin-top:1rem;font-family:'Comic Sans MS',cursive;font-size:1.2rem;transform:rotate(-3deg);">
+    ⬆️ Click on the colab link!
+  </div>
+</div>
+
+
+    <div id="app-footer-root"></div>
+  </main>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js" } }
+</script>
+<script type="module">
+  import { mountShell } from '../assets/js/shell.js';
+  mountShell('analysis');
+</script>
+<script type="module">
+  import { mountPolly } from '../assets/js/polly.js';
+  mountPolly();
+</script>
+<script type="module">
+  import { mountAllPlanets } from '../assets/js/planet3d.js';
+  mountAllPlanets();
+</script>
+<script type="module" src="../assets/js/analysis.js"></script>
+</body>
+</html>
